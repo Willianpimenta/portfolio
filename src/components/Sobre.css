@@ -1,0 +1,121 @@
+.sobre {
+  background: var(--bg-alt);
+}
+
+.sobre__grid {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+/* Photo */
+.sobre__photo-col {
+  position: sticky;
+  top: 6rem;
+}
+
+.sobre__photo-frame {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.sobre__photo-frame::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: var(--grad);
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0.5;
+  filter: blur(16px);
+}
+
+.sobre__photo {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+}
+
+.sobre__photo-placeholder {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: var(--grad);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: -0.02em;
+}
+
+.sobre__photo-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0.875rem 1rem;
+  background: linear-gradient(to top, rgba(8, 10, 24, 0.9) 0%, transparent 100%);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--muted);
+  backdrop-filter: blur(4px);
+}
+
+/* Text */
+.sobre__text-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-top: 0.5rem;
+}
+
+.sobre__para {
+  font-size: clamp(0.9375rem, 1.5vw, 1.0625rem);
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+/* Pills */
+.sobre__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-top: 0.5rem;
+}
+
+.sobre__pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3125rem 0.875rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--muted);
+  background: rgba(91, 124, 255, 0.05);
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.sobre__pill:hover {
+  border-color: var(--blue-soft);
+  color: var(--blue-soft);
+}
+
+@media (max-width: 900px) {
+  .sobre__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sobre__photo-col {
+    position: static;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+}

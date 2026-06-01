@@ -1,0 +1,151 @@
+.trajetoria {
+  background: var(--bg);
+}
+
+.trajetoria__timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+
+/* Vertical line */
+.trajetoria__timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--grad);
+  opacity: 0.4;
+  border-radius: 2px;
+}
+
+/* Timeline items */
+.trajetoria__item {
+  position: relative;
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.trajetoria__item:last-child {
+  padding-bottom: 0;
+}
+
+/* Circle marker on the line */
+.trajetoria__marker {
+  position: absolute;
+  left: -2.375rem;
+  top: 0.35rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--grad);
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px rgba(91, 124, 255, 0.3);
+}
+
+.trajetoria__content {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.trajetoria__item:hover .trajetoria__content {
+  border-color: var(--line-strong);
+  box-shadow: 0 4px 24px rgba(91, 124, 255, 0.08);
+}
+
+.trajetoria__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.375rem;
+}
+
+.trajetoria__period {
+  font-family: var(--font-display);
+  font-size: clamp(0.75rem, 1.3vw, 0.875rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.trajetoria__dot {
+  color: var(--faint);
+  font-size: 0.875rem;
+}
+
+.trajetoria__company {
+  font-size: clamp(0.75rem, 1.3vw, 0.875rem);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.trajetoria__role {
+  font-size: clamp(1.0625rem, 2vw, 1.25rem);
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.trajetoria__desc {
+  font-size: clamp(0.875rem, 1.4vw, 0.9375rem);
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* Event photo */
+.trajetoria__event-photo {
+  margin-top: 1.25rem;
+}
+
+.trajetoria__event-photo figure {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  max-width: 540px;
+}
+
+.trajetoria__photo {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.trajetoria__event-photo figure:hover .trajetoria__photo {
+  transform: scale(1.02);
+}
+
+.trajetoria__photo-caption {
+  padding: 0.625rem 0.875rem;
+  font-size: 0.8rem;
+  color: var(--faint);
+  font-style: italic;
+  border-top: 1px solid var(--line);
+  background: var(--bg-alt);
+}
+
+.trajetoria__photo-placeholder {
+  background: var(--grad);
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+@media (max-width: 600px) {
+  .trajetoria__timeline {
+    padding-left: 1.5rem;
+  }
+
+  .trajetoria__marker {
+    left: -1.875rem;
+  }
+}
